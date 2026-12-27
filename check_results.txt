@@ -1,0 +1,10 @@
+Fresh feeds
+{'product_id': 'shirt-blue-M', 'channel': 'offline', 'expected_stock': 0, 'reported_stock': 0, 'variance': 0, 'status': 'MATCH'}
+{'product_id': 'shirt-blue-M', 'channel': 'online', 'expected_stock': 0, 'reported_stock': 1, 'variance': 1, 'status': 'DISCREPANCY'}
+Delayed till sync
+{'product_id': 'shirt-blue-M', 'channel': 'offline', 'expected_stock': 1, 'reported_stock': None, 'variance': None, 'status': 'SYNC PENDING'}
+{'product_id': 'shirt-blue-M', 'channel': 'online', 'expected_stock': 1, 'reported_stock': 1, 'variance': None, 'status': 'SYNC PENDING'}
+Sellable return
+{'product_id': 'shirt-blue-M', 'channel': 'offline', 'expected_stock': 1, 'reported_stock': 1, 'variance': 0, 'status': 'MATCH'}
+{'product_id': 'shirt-blue-M', 'channel': 'online', 'expected_stock': 1, 'reported_stock': 1, 'variance': 0, 'status': 'MATCH'}
+Three scenario assertions passed.

@@ -1,0 +1,51 @@
+{
+  "12:01 webhook": "inserted",
+  "before periodic check": [
+    {
+      "product_id": "shirt-blue-M",
+      "channel": "offline",
+      "expected_stock": 1,
+      "reported_stock": null,
+      "variance": null,
+      "status": "SYNC PENDING"
+    },
+    {
+      "product_id": "shirt-blue-M",
+      "channel": "online",
+      "expected_stock": 1,
+      "reported_stock": null,
+      "variance": null,
+      "status": "SYNC PENDING"
+    }
+  ],
+  "12:05 online API": [
+    [
+      "A",
+      "duplicate"
+    ]
+  ],
+  "12:05 offline API": [
+    [
+      "B",
+      "inserted"
+    ]
+  ],
+  "after periodic check": [
+    {
+      "product_id": "shirt-blue-M",
+      "channel": "offline",
+      "expected_stock": 0,
+      "reported_stock": 0,
+      "variance": 0,
+      "status": "MATCH"
+    },
+    {
+      "product_id": "shirt-blue-M",
+      "channel": "online",
+      "expected_stock": 0,
+      "reported_stock": 1,
+      "variance": 1,
+      "status": "DISCREPANCY"
+    }
+  ]
+}

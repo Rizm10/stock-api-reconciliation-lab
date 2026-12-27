@@ -1,0 +1,2 @@
+PASS: HTTP mock snapshot, unavailable source, channel validation, webhook and future-event rejection.
+PASS: HTTP handler to SQLite integration, recovery, replay, stale feed and automatic resolution.

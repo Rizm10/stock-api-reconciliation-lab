@@ -1,0 +1,33 @@
+{
+  "history": [
+    {
+      "channel": "online",
+      "transition": "OPENED",
+      "cutoff": "2026-12-27T12:05:00Z",
+      "variance": 1
+    },
+    {
+      "channel": "online",
+      "transition": "RESOLVED",
+      "cutoff": "2026-12-27T12:10:00Z",
+      "variance": 0
+    },
+    {
+      "channel": "online",
+      "transition": "REOPENED",
+      "cutoff": "2026-12-27T12:15:00Z",
+      "variance": 1
+    }
+  ],
+  "stale_check": "remained open",
+  "duplicate_reconciliation": "no duplicate alert",
+  "active_alerts": [
+    {
+      "product_id": "shirt-blue-M",
+      "channel": "online",
+      "state": "OPEN",
+      "variance": 1,
+      "last_verified_at": "2026-12-27T12:15:00Z"
+    }
+  ]
+}

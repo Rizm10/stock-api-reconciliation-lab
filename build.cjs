@@ -1,0 +1,1 @@
+const fs=require('node:fs');fs.mkdirSync('dist',{recursive:true});for(const f of ['index.html','sandbox.css','sandbox.js','ui.js','check.sql','sql-wasm.js','sql-wasm.wasm','sql-js-LICENSE.txt'])fs.copyFileSync(f,'dist/'+f);

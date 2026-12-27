@@ -1,0 +1,25 @@
+(async()=>{
+const $=id=>document.getElementById(id),text=(id,value)=>{$(id).textContent=value},fmt=s=>s.slice(11,16),unit=n=>n==null?'—':n;
+try{
+const [SQL,query]=await Promise.all([initSqlJs({locateFile:f=>f}),fetch('check.sql').then(r=>{if(!r.ok)throw Error('SQL file unavailable');return r.text()})]);
+const lab=new StockLab(SQL,query,10);text('sql',query);$('load').hidden=true;$('app').hidden=false;
+const badge=(v,type)=>{const e=document.createElement('span');e.className='pill '+type;e.textContent=v;return e};
+function list(id,records,make,empty){const box=$(id);box.replaceChildren();if(!records.length){const p=document.createElement('div');p.className='empty';p.textContent=empty;box.append(p)}else records.forEach(r=>box.append(make(r)))}
+function row(left,sub,right){const e=document.createElement('div');e.className='listrow';const div=document.createElement('div');div.textContent=left;if(sub){const s=document.createElement('small');s.textContent=sub;div.append(s)}e.append(div);if(right)e.append(right);return e}
+function render(){
+const s=lab.snapshot(),ready=s.rows.every(r=>['MATCH','DISCREPANCY'].includes(r.status)),alerts=s.alerts.filter(a=>a.state==='OPEN');text('clock',fmt(s.time));text('expected',s.rows[0].expected_stock);text('expected-note',ready?'Verified ledger balance':'Provisional · feeds incomplete');text('physical',s.physical);text('alert-count',alerts.length);text('alert-summary',alerts.length?'Review required':'No open incident');text('freshness',ready?'Both feeds current':'Awaiting current feeds');text('movement-count',s.movements.length+' rows');text('alert-meta',s.alerts.length+' records');
+for(const r of s.rows){let c=r.channel;const water=s.watermarks.find(w=>w.channel===c);text(c+'-number',s.feeds[c].stock);text(c+'-status',r.status==='DISCREPANCY'?'Confirmed mismatch':r.status==='MATCH'?'Matched':'Awaiting reconciliation');text(c+'-reported',unit(r.reported_stock));text(c+'-watermark','Complete through '+fmt(water.complete_through));let v=$(c+'-variance');v.replaceChildren();v.append(badge(r.variance===null?'Pending':(r.variance>0?'+':'')+r.variance,r.status==='MATCH'?'good':r.status==='DISCREPANCY'?'bad':'pending'));$('connect-'+c).checked=s.feeds[c].available;$('report-'+c).value=s.feeds[c].stock}
+list('alert-list',s.alerts,a=>row(a.channel==='online'?'Online stock':'Till stock','Last verified '+fmt(a.last_verified_at)+' · variance '+a.variance,badge(a.state,a.state==='OPEN'?'bad':'good')),'No alert records yet.');
+list('history',s.history,h=>row(h.channel==='online'?'Online':'Till',fmt(h.cutoff)+' · variance '+h.variance,badge(h.transition,h.transition==='RESOLVED'?'good':'bad')),'Alert transitions appear here.');
+let tbody=$('movement-list');tbody.replaceChildren();for(const m of s.movements){let tr=document.createElement('tr');[fmt(m.occurred_at),m.transaction_id,m.event_type,m.event_type==='sale'?'−'+m.quantity:'+'+m.quantity].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.append(td)});tbody.append(tr)}if(!s.movements.length){let tr=document.createElement('tr');let td=document.createElement('td');td.colSpan=4;td.textContent='No transactions recorded.';tr.append(td);tbody.append(tr)}
+list('activity',s.log.slice(0,30),x=>row(x.text,fmt(x.time),null),'No activity.');
+}
+let busy=false; async function perform(fn,msg){if(busy)return;busy=true;const buttons=[...document.querySelectorAll('button,input,select')];buttons.forEach(b=>b.disabled=true);try{await fn();$('message').className='inline-message';text('message',msg);render()}catch(e){$('message').className='inline-message error';text('message',e.message)}finally{busy=false;buttons.forEach(b=>b.disabled=false)}}
+const bind=(id,fn,msg)=>{$(id).onclick=()=>perform(fn,msg)};
+bind('start',()=>lab.reset(Number($('opening').value)),'New simulation started.');bind('reset',()=>lab.reset(lab.opening),'Simulation reset.');
+for(const [id,type] of [['sale','sale'],['return','return']])bind(id,()=>($('http-mode').checked?lab.movementHttp:lab.movement).call(lab,$('channel').value,type,Number($('quantity').value),$('miss').checked),'Mock transaction submitted. Run reconciliation to confirm both feeds.');
+for(const c of ['online','offline']){bind('set-'+c,()=>lab.changeReported(c,Number($('report-'+c).value)),'Mock reported value updated. Reconcile to verify.');$('connect-'+c).onchange=()=>perform(()=>lab.setAvailable(c,$('connect-'+c).checked),'API availability changed.')}
+bind('advance',()=>($('http-mode').checked?lab.runHttp:lab.run).call(lab,'both',true),'Advanced simulated time and reconciled available feeds.');bind('reconcile',()=>($('http-mode').checked?lab.runHttp:lab.run).call(lab),'Reconciled available feeds.');bind('poll-online',()=>($('http-mode').checked?lab.runHttp:lab.run).call(lab,'online'),'Checked online feed.');bind('poll-offline',()=>($('http-mode').checked?lab.runHttp:lab.run).call(lab,'offline'),'Checked till feed.');
+render();
+}catch(e){text('load','Cannot start SQLite: '+e.message+'. Open this page through a web server rather than an HTML file preview.')}
+})();

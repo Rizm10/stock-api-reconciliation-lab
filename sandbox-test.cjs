@@ -1,0 +1,16 @@
+const init=require('./sql-wasm.js'),fs=require('fs'),assert=require('node:assert/strict'),StockLab=require('./sandbox.js');
+(async()=>{const SQL=await init({wasmBinary:fs.readFileSync(__dirname+'/sql-wasm.wasm')});const lab=new StockLab(SQL,fs.readFileSync(__dirname+'/check.sql','utf8'),2);
+const get=channel=>lab.check().find(r=>r.channel===channel);
+assert.equal(get('online').expected_stock,2);
+lab.movement('online','sale',1);lab.movement('offline','sale',1,true);assert.equal(get('online').status,'SYNC PENDING');
+assert.equal(lab.snapshot().movements.length,1);
+lab.run('both',true);assert.equal(get('online').expected_stock,0);assert.equal(get('online').variance,1);assert.equal(get('offline').variance,1);assert.equal(lab.snapshot().movements.length,2);
+assert.equal(lab.snapshot().alerts.length,2);assert.equal(lab.snapshot().history.length,2);
+lab.run();assert.equal(lab.snapshot().movements.length,2);assert.equal(lab.snapshot().history.length,2);
+lab.changeReported('online',0);lab.changeReported('offline',0);lab.setAvailable('offline',false);lab.run();assert.equal(get('online').status,'SYNC PENDING');assert(lab.snapshot().alerts.every(a=>a.state==='OPEN'));
+lab.setAvailable('offline',true);lab.run();assert(lab.snapshot().alerts.every(a=>a.state==='RESOLVED'));assert.equal(lab.snapshot().history.length,4);
+lab.changeReported('online',1);lab.run();assert.equal(lab.snapshot().alerts.find(a=>a.channel==='online').state,'OPEN');assert.equal(lab.snapshot().history[0].transition,'REOPENED');
+lab.movement('offline','return',1);lab.changeReported('online',1);lab.run();assert.equal(get('online').expected_stock,1);assert.equal(get('offline').status,'MATCH');assert.equal(lab.snapshot().alerts.find(a=>a.channel==='online').state,'RESOLVED');
+assert.throws(()=>lab.movement('online','sale',2));assert.throws(()=>lab.changeReported('online',-1));
+lab.reset(25);lab.movement('offline','sale',4,true);lab.run('online');assert.equal(get('online').status,'SYNC PENDING');lab.run('offline');assert.equal(get('online').expected_stock,21);assert.equal(get('online').variance,4);assert.equal(get('offline').variance,0);
+console.log('PASS: actual SQLite, arbitrary starting quantities, missed events, deduplication, channel-specific cutoffs, outage, resolution, reopening, sellable return, and invalid quantity guards.');})().catch(e=>{console.error(e);process.exitCode=1});
