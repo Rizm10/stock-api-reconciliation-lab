@@ -1,0 +1,3707 @@
+{
+  "summary": {
+    "seed": 27122026,
+    "scenarios": 100,
+    "passed": 100,
+    "confirmed_positive": 50,
+    "confirmed_negative": 40,
+    "deferred_stale": 10,
+    "tp": 50,
+    "fn": 0,
+    "fp": 0,
+    "tn": 40,
+    "stale_properly_deferred": 10,
+    "stale_false_alerts": 0,
+    "expected_channel_alerts": 60,
+    "correct_channel_alerts": 60,
+    "unexpected_channel_alerts": 0,
+    "missed_webhooks": 30,
+    "recovered_webhooks": 30,
+    "local_http_handler_requests": 382,
+    "blind_spot_check": "Unrecorded sale: observed MATCH and zero alerts despite physical truth of 11 versus recorded 12; excluded from functional benchmark.",
+    "category_results": {
+      "over_reported": {
+        "total": 10,
+        "passed": 10
+      },
+      "under_reported": {
+        "total": 10,
+        "passed": 10
+      },
+      "missed_sale_recovered_mismatch": {
+        "total": 10,
+        "passed": 10
+      },
+      "return_not_reflected": {
+        "total": 10,
+        "passed": 10
+      },
+      "two_channel_mismatch": {
+        "total": 10,
+        "passed": 10
+      },
+      "matching_sales": {
+        "total": 10,
+        "passed": 10
+      },
+      "duplicate_replay": {
+        "total": 10,
+        "passed": 10
+      },
+      "matching_return": {
+        "total": 10,
+        "passed": 10
+      },
+      "missed_sale_recovered_match": {
+        "total": 10,
+        "passed": 10
+      },
+      "stale_feed": {
+        "total": 10,
+        "passed": 10
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "over_reported-01",
+      "category": "over_reported",
+      "planted_discrepancy": true,
+      "opening": 55,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 53,
+      "online_reported": 56,
+      "till_reported": 53,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": 3,
+      "till_variance": 0,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "over_reported-02",
+      "category": "over_reported",
+      "planted_discrepancy": true,
+      "opening": 64,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 62,
+      "online_reported": 62,
+      "till_reported": 63,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": 1,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "over_reported-03",
+      "category": "over_reported",
+      "planted_discrepancy": true,
+      "opening": 67,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 66,
+      "online_reported": 68,
+      "till_reported": 66,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": 2,
+      "till_variance": 0,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "over_reported-04",
+      "category": "over_reported",
+      "planted_discrepancy": true,
+      "opening": 60,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 58,
+      "online_reported": 58,
+      "till_reported": 60,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": 2,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "over_reported-05",
+      "category": "over_reported",
+      "planted_discrepancy": true,
+      "opening": 39,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        }
+      ],
+      "expected_balance": 34,
+      "online_reported": 38,
+      "till_reported": 34,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": 4,
+      "till_variance": 0,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "over_reported-06",
+      "category": "over_reported",
+      "planted_discrepancy": true,
+      "opening": 75,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 8,
+          "miss": false
+        }
+      ],
+      "expected_balance": 67,
+      "online_reported": 67,
+      "till_reported": 72,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": 5,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "over_reported-07",
+      "category": "over_reported",
+      "planted_discrepancy": true,
+      "opening": 24,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 23,
+      "online_reported": 26,
+      "till_reported": 23,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": 3,
+      "till_variance": 0,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "over_reported-08",
+      "category": "over_reported",
+      "planted_discrepancy": true,
+      "opening": 54,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 6,
+          "miss": false
+        }
+      ],
+      "expected_balance": 48,
+      "online_reported": 48,
+      "till_reported": 50,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": 2,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "over_reported-09",
+      "category": "over_reported",
+      "planted_discrepancy": true,
+      "opening": 91,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 89,
+      "online_reported": 91,
+      "till_reported": 89,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": 2,
+      "till_variance": 0,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "over_reported-10",
+      "category": "over_reported",
+      "planted_discrepancy": true,
+      "opening": 73,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 7,
+          "miss": false
+        }
+      ],
+      "expected_balance": 66,
+      "online_reported": 66,
+      "till_reported": 71,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": 5,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "under_reported-01",
+      "category": "under_reported",
+      "planted_discrepancy": true,
+      "opening": 35,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 33,
+      "online_reported": 32,
+      "till_reported": 33,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": -1,
+      "till_variance": 0,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "under_reported-02",
+      "category": "under_reported",
+      "planted_discrepancy": true,
+      "opening": 93,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 92,
+      "online_reported": 92,
+      "till_reported": 88,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": -4,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "under_reported-03",
+      "category": "under_reported",
+      "planted_discrepancy": true,
+      "opening": 34,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 8,
+          "miss": false
+        }
+      ],
+      "expected_balance": 26,
+      "online_reported": 25,
+      "till_reported": 26,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": -1,
+      "till_variance": 0,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "under_reported-04",
+      "category": "under_reported",
+      "planted_discrepancy": true,
+      "opening": 92,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 91,
+      "online_reported": 91,
+      "till_reported": 88,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": -3,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "under_reported-05",
+      "category": "under_reported",
+      "planted_discrepancy": true,
+      "opening": 48,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        }
+      ],
+      "expected_balance": 43,
+      "online_reported": 40,
+      "till_reported": 43,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": -3,
+      "till_variance": 0,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "under_reported-06",
+      "category": "under_reported",
+      "planted_discrepancy": true,
+      "opening": 74,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 8,
+          "miss": false
+        }
+      ],
+      "expected_balance": 66,
+      "online_reported": 66,
+      "till_reported": 62,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": -4,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "under_reported-07",
+      "category": "under_reported",
+      "planted_discrepancy": true,
+      "opening": 79,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 4,
+          "miss": false
+        }
+      ],
+      "expected_balance": 75,
+      "online_reported": 71,
+      "till_reported": 75,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": -4,
+      "till_variance": 0,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "under_reported-08",
+      "category": "under_reported",
+      "planted_discrepancy": true,
+      "opening": 49,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 6,
+          "miss": false
+        }
+      ],
+      "expected_balance": 43,
+      "online_reported": 43,
+      "till_reported": 39,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": -4,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "under_reported-09",
+      "category": "under_reported",
+      "planted_discrepancy": true,
+      "opening": 63,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 4,
+          "miss": false
+        }
+      ],
+      "expected_balance": 59,
+      "online_reported": 56,
+      "till_reported": 59,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": -3,
+      "till_variance": 0,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "under_reported-10",
+      "category": "under_reported",
+      "planted_discrepancy": true,
+      "opening": 49,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 8,
+          "miss": false
+        }
+      ],
+      "expected_balance": 41,
+      "online_reported": 41,
+      "till_reported": 39,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": -2,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_mismatch-01",
+      "category": "missed_sale_recovered_mismatch",
+      "planted_discrepancy": true,
+      "opening": 61,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 5,
+          "miss": true
+        }
+      ],
+      "expected_balance": 56,
+      "online_reported": 58,
+      "till_reported": 56,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": 2,
+      "till_variance": 0,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_mismatch-02",
+      "category": "missed_sale_recovered_mismatch",
+      "planted_discrepancy": true,
+      "opening": 37,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 1,
+          "miss": true
+        }
+      ],
+      "expected_balance": 36,
+      "online_reported": 36,
+      "till_reported": 40,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": 4,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_mismatch-03",
+      "category": "missed_sale_recovered_mismatch",
+      "planted_discrepancy": true,
+      "opening": 87,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 3,
+          "miss": true
+        }
+      ],
+      "expected_balance": 84,
+      "online_reported": 88,
+      "till_reported": 84,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": 4,
+      "till_variance": 0,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_mismatch-04",
+      "category": "missed_sale_recovered_mismatch",
+      "planted_discrepancy": true,
+      "opening": 100,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 8,
+          "miss": true
+        }
+      ],
+      "expected_balance": 92,
+      "online_reported": 92,
+      "till_reported": 94,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": 2,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_mismatch-05",
+      "category": "missed_sale_recovered_mismatch",
+      "planted_discrepancy": true,
+      "opening": 55,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 8,
+          "miss": true
+        }
+      ],
+      "expected_balance": 47,
+      "online_reported": 52,
+      "till_reported": 47,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": 5,
+      "till_variance": 0,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_mismatch-06",
+      "category": "missed_sale_recovered_mismatch",
+      "planted_discrepancy": true,
+      "opening": 40,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 8,
+          "miss": true
+        }
+      ],
+      "expected_balance": 32,
+      "online_reported": 32,
+      "till_reported": 35,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": 3,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_mismatch-07",
+      "category": "missed_sale_recovered_mismatch",
+      "planted_discrepancy": true,
+      "opening": 27,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 6,
+          "miss": true
+        }
+      ],
+      "expected_balance": 21,
+      "online_reported": 23,
+      "till_reported": 21,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": 2,
+      "till_variance": 0,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_mismatch-08",
+      "category": "missed_sale_recovered_mismatch",
+      "planted_discrepancy": true,
+      "opening": 64,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 8,
+          "miss": true
+        }
+      ],
+      "expected_balance": 56,
+      "online_reported": 56,
+      "till_reported": 59,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": 3,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_mismatch-09",
+      "category": "missed_sale_recovered_mismatch",
+      "planted_discrepancy": true,
+      "opening": 91,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 2,
+          "miss": true
+        }
+      ],
+      "expected_balance": 89,
+      "online_reported": 90,
+      "till_reported": 89,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": 1,
+      "till_variance": 0,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_mismatch-10",
+      "category": "missed_sale_recovered_mismatch",
+      "planted_discrepancy": true,
+      "opening": 64,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 2,
+          "miss": true
+        }
+      ],
+      "expected_balance": 62,
+      "online_reported": 62,
+      "till_reported": 64,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": 2,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "return_not_reflected-01",
+      "category": "return_not_reflected",
+      "planted_discrepancy": true,
+      "opening": 52,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 8,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "return",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 46,
+      "online_reported": 44,
+      "till_reported": 46,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": -2,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "return_not_reflected-02",
+      "category": "return_not_reflected",
+      "planted_discrepancy": true,
+      "opening": 68,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "return",
+          "qty": 6,
+          "miss": false
+        }
+      ],
+      "expected_balance": 69,
+      "online_reported": 69,
+      "till_reported": 63,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": -6,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "return_not_reflected-03",
+      "category": "return_not_reflected",
+      "planted_discrepancy": true,
+      "opening": 46,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 8,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "return",
+          "qty": 4,
+          "miss": false
+        }
+      ],
+      "expected_balance": 42,
+      "online_reported": 38,
+      "till_reported": 42,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": -4,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "return_not_reflected-04",
+      "category": "return_not_reflected",
+      "planted_discrepancy": true,
+      "opening": 20,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 4,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "return",
+          "qty": 3,
+          "miss": false
+        }
+      ],
+      "expected_balance": 19,
+      "online_reported": 19,
+      "till_reported": 16,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": -3,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "return_not_reflected-05",
+      "category": "return_not_reflected",
+      "planted_discrepancy": true,
+      "opening": 78,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 7,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "return",
+          "qty": 4,
+          "miss": false
+        }
+      ],
+      "expected_balance": 75,
+      "online_reported": 71,
+      "till_reported": 75,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": -4,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "return_not_reflected-06",
+      "category": "return_not_reflected",
+      "planted_discrepancy": true,
+      "opening": 82,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 8,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "return",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 75,
+      "online_reported": 75,
+      "till_reported": 74,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": -1,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "return_not_reflected-07",
+      "category": "return_not_reflected",
+      "planted_discrepancy": true,
+      "opening": 85,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 4,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "return",
+          "qty": 4,
+          "miss": false
+        }
+      ],
+      "expected_balance": 85,
+      "online_reported": 81,
+      "till_reported": 85,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": -4,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "return_not_reflected-08",
+      "category": "return_not_reflected",
+      "planted_discrepancy": true,
+      "opening": 93,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 3,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "return",
+          "qty": 4,
+          "miss": false
+        }
+      ],
+      "expected_balance": 94,
+      "online_reported": 94,
+      "till_reported": 90,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": -4,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "return_not_reflected-09",
+      "category": "return_not_reflected",
+      "planted_discrepancy": true,
+      "opening": 50,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "return",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 51,
+      "online_reported": 49,
+      "till_reported": 51,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online"
+      ],
+      "actual_alert_channels": [
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "MATCH",
+      "online_variance": -2,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "return_not_reflected-10",
+      "category": "return_not_reflected",
+      "planted_discrepancy": true,
+      "opening": 50,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "return",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 47,
+      "online_reported": 47,
+      "till_reported": 45,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline"
+      ],
+      "online_status": "MATCH",
+      "till_status": "DISCREPANCY",
+      "online_variance": 0,
+      "till_variance": -2,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "two_channel_mismatch-01",
+      "category": "two_channel_mismatch",
+      "planted_discrepancy": true,
+      "opening": 69,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 7,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 5,
+          "miss": true
+        },
+        {
+          "channel": "online",
+          "type": "return",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 58,
+      "online_reported": 63,
+      "till_reported": 53,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online",
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline",
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "DISCREPANCY",
+      "online_variance": 5,
+      "till_variance": -5,
+      "ledger_rows": 3,
+      "expected_ledger_rows": 3,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "two_channel_mismatch-02",
+      "category": "two_channel_mismatch",
+      "planted_discrepancy": true,
+      "opening": 59,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 7,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 4,
+          "miss": true
+        },
+        {
+          "channel": "offline",
+          "type": "return",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 49,
+      "online_reported": 53,
+      "till_reported": 45,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online",
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline",
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "DISCREPANCY",
+      "online_variance": 4,
+      "till_variance": -4,
+      "ledger_rows": 3,
+      "expected_ledger_rows": 3,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "two_channel_mismatch-03",
+      "category": "two_channel_mismatch",
+      "planted_discrepancy": true,
+      "opening": 74,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 8,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 5,
+          "miss": true
+        },
+        {
+          "channel": "online",
+          "type": "return",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 62,
+      "online_reported": 65,
+      "till_reported": 59,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online",
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline",
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "DISCREPANCY",
+      "online_variance": 3,
+      "till_variance": -3,
+      "ledger_rows": 3,
+      "expected_ledger_rows": 3,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "two_channel_mismatch-04",
+      "category": "two_channel_mismatch",
+      "planted_discrepancy": true,
+      "opening": 97,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 3,
+          "miss": true
+        },
+        {
+          "channel": "offline",
+          "type": "return",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 90,
+      "online_reported": 94,
+      "till_reported": 86,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online",
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline",
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "DISCREPANCY",
+      "online_variance": 4,
+      "till_variance": -4,
+      "ledger_rows": 3,
+      "expected_ledger_rows": 3,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "two_channel_mismatch-05",
+      "category": "two_channel_mismatch",
+      "planted_discrepancy": true,
+      "opening": 77,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 3,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 5,
+          "miss": true
+        },
+        {
+          "channel": "online",
+          "type": "return",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 70,
+      "online_reported": 75,
+      "till_reported": 65,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online",
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline",
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "DISCREPANCY",
+      "online_variance": 5,
+      "till_variance": -5,
+      "ledger_rows": 3,
+      "expected_ledger_rows": 3,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "two_channel_mismatch-06",
+      "category": "two_channel_mismatch",
+      "planted_discrepancy": true,
+      "opening": 58,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 4,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 2,
+          "miss": true
+        },
+        {
+          "channel": "offline",
+          "type": "return",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 53,
+      "online_reported": 56,
+      "till_reported": 50,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online",
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline",
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "DISCREPANCY",
+      "online_variance": 3,
+      "till_variance": -3,
+      "ledger_rows": 3,
+      "expected_ledger_rows": 3,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "two_channel_mismatch-07",
+      "category": "two_channel_mismatch",
+      "planted_discrepancy": true,
+      "opening": 56,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 4,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 6,
+          "miss": true
+        },
+        {
+          "channel": "online",
+          "type": "return",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 47,
+      "online_reported": 51,
+      "till_reported": 43,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online",
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline",
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "DISCREPANCY",
+      "online_variance": 4,
+      "till_variance": -4,
+      "ledger_rows": 3,
+      "expected_ledger_rows": 3,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "two_channel_mismatch-08",
+      "category": "two_channel_mismatch",
+      "planted_discrepancy": true,
+      "opening": 88,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 6,
+          "miss": true
+        },
+        {
+          "channel": "offline",
+          "type": "return",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 78,
+      "online_reported": 82,
+      "till_reported": 74,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online",
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline",
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "DISCREPANCY",
+      "online_variance": 4,
+      "till_variance": -4,
+      "ledger_rows": 3,
+      "expected_ledger_rows": 3,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "two_channel_mismatch-09",
+      "category": "two_channel_mismatch",
+      "planted_discrepancy": true,
+      "opening": 53,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 7,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 2,
+          "miss": true
+        },
+        {
+          "channel": "online",
+          "type": "return",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 45,
+      "online_reported": 48,
+      "till_reported": 42,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online",
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline",
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "DISCREPANCY",
+      "online_variance": 3,
+      "till_variance": -3,
+      "ledger_rows": 3,
+      "expected_ledger_rows": 3,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "two_channel_mismatch-10",
+      "category": "two_channel_mismatch",
+      "planted_discrepancy": true,
+      "opening": 75,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 6,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 6,
+          "miss": true
+        },
+        {
+          "channel": "offline",
+          "type": "return",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 64,
+      "online_reported": 66,
+      "till_reported": 62,
+      "stale_channel": "",
+      "expected_alert_channels": [
+        "online",
+        "offline"
+      ],
+      "actual_alert_channels": [
+        "offline",
+        "online"
+      ],
+      "online_status": "DISCREPANCY",
+      "till_status": "DISCREPANCY",
+      "online_variance": 2,
+      "till_variance": -2,
+      "ledger_rows": 3,
+      "expected_ledger_rows": 3,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_sales-01",
+      "category": "matching_sales",
+      "planted_discrepancy": false,
+      "opening": 69,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 4,
+          "miss": false
+        }
+      ],
+      "expected_balance": 64,
+      "online_reported": 64,
+      "till_reported": 64,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_sales-02",
+      "category": "matching_sales",
+      "planted_discrepancy": false,
+      "opening": 77,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 4,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        }
+      ],
+      "expected_balance": 68,
+      "online_reported": 68,
+      "till_reported": 68,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_sales-03",
+      "category": "matching_sales",
+      "planted_discrepancy": false,
+      "opening": 91,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 3,
+          "miss": false
+        }
+      ],
+      "expected_balance": 83,
+      "online_reported": 83,
+      "till_reported": 83,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_sales-04",
+      "category": "matching_sales",
+      "planted_discrepancy": false,
+      "opening": 64,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        }
+      ],
+      "expected_balance": 58,
+      "online_reported": 58,
+      "till_reported": 58,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_sales-05",
+      "category": "matching_sales",
+      "planted_discrepancy": false,
+      "opening": 78,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 2,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 75,
+      "online_reported": 75,
+      "till_reported": 75,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_sales-06",
+      "category": "matching_sales",
+      "planted_discrepancy": false,
+      "opening": 32,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 3,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 27,
+      "online_reported": 27,
+      "till_reported": 27,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_sales-07",
+      "category": "matching_sales",
+      "planted_discrepancy": false,
+      "opening": 78,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 71,
+      "online_reported": 71,
+      "till_reported": 71,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_sales-08",
+      "category": "matching_sales",
+      "planted_discrepancy": false,
+      "opening": 78,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 3,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 74,
+      "online_reported": 74,
+      "till_reported": 74,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_sales-09",
+      "category": "matching_sales",
+      "planted_discrepancy": false,
+      "opening": 65,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 4,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 60,
+      "online_reported": 60,
+      "till_reported": 60,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_sales-10",
+      "category": "matching_sales",
+      "planted_discrepancy": false,
+      "opening": 39,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        }
+      ],
+      "expected_balance": 33,
+      "online_reported": 33,
+      "till_reported": 33,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "duplicate_replay-01",
+      "category": "duplicate_replay",
+      "planted_discrepancy": false,
+      "opening": 63,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 4,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 4,
+          "miss": false
+        }
+      ],
+      "expected_balance": 55,
+      "online_reported": 55,
+      "till_reported": 55,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "duplicate_replay-02",
+      "category": "duplicate_replay",
+      "planted_discrepancy": false,
+      "opening": 67,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 8,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 4,
+          "miss": false
+        }
+      ],
+      "expected_balance": 55,
+      "online_reported": 55,
+      "till_reported": 55,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "duplicate_replay-03",
+      "category": "duplicate_replay",
+      "planted_discrepancy": false,
+      "opening": 74,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 8,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 3,
+          "miss": false
+        }
+      ],
+      "expected_balance": 63,
+      "online_reported": 63,
+      "till_reported": 63,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "duplicate_replay-04",
+      "category": "duplicate_replay",
+      "planted_discrepancy": false,
+      "opening": 28,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 21,
+      "online_reported": 21,
+      "till_reported": 21,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "duplicate_replay-05",
+      "category": "duplicate_replay",
+      "planted_discrepancy": false,
+      "opening": 56,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 3,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 51,
+      "online_reported": 51,
+      "till_reported": 51,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "duplicate_replay-06",
+      "category": "duplicate_replay",
+      "planted_discrepancy": false,
+      "opening": 89,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 7,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 81,
+      "online_reported": 81,
+      "till_reported": 81,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "duplicate_replay-07",
+      "category": "duplicate_replay",
+      "planted_discrepancy": false,
+      "opening": 97,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 94,
+      "online_reported": 94,
+      "till_reported": 94,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "duplicate_replay-08",
+      "category": "duplicate_replay",
+      "planted_discrepancy": false,
+      "opening": 54,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 3,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 6,
+          "miss": false
+        }
+      ],
+      "expected_balance": 45,
+      "online_reported": 45,
+      "till_reported": 45,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "duplicate_replay-09",
+      "category": "duplicate_replay",
+      "planted_discrepancy": false,
+      "opening": 79,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 6,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 6,
+          "miss": false
+        }
+      ],
+      "expected_balance": 67,
+      "online_reported": 67,
+      "till_reported": 67,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "duplicate_replay-10",
+      "category": "duplicate_replay",
+      "planted_discrepancy": false,
+      "opening": 33,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 3,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 29,
+      "online_reported": 29,
+      "till_reported": 29,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_return-01",
+      "category": "matching_return",
+      "planted_discrepancy": false,
+      "opening": 34,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "return",
+          "qty": 5,
+          "miss": false
+        }
+      ],
+      "expected_balance": 38,
+      "online_reported": 38,
+      "till_reported": 38,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_return-02",
+      "category": "matching_return",
+      "planted_discrepancy": false,
+      "opening": 29,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 8,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "return",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 22,
+      "online_reported": 22,
+      "till_reported": 22,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_return-03",
+      "category": "matching_return",
+      "planted_discrepancy": false,
+      "opening": 48,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 8,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "return",
+          "qty": 3,
+          "miss": false
+        }
+      ],
+      "expected_balance": 43,
+      "online_reported": 43,
+      "till_reported": 43,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_return-04",
+      "category": "matching_return",
+      "planted_discrepancy": false,
+      "opening": 62,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 4,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "return",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 60,
+      "online_reported": 60,
+      "till_reported": 60,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_return-05",
+      "category": "matching_return",
+      "planted_discrepancy": false,
+      "opening": 68,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "return",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 65,
+      "online_reported": 65,
+      "till_reported": 65,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_return-06",
+      "category": "matching_return",
+      "planted_discrepancy": false,
+      "opening": 82,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "return",
+          "qty": 4,
+          "miss": false
+        }
+      ],
+      "expected_balance": 81,
+      "online_reported": 81,
+      "till_reported": 81,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_return-07",
+      "category": "matching_return",
+      "planted_discrepancy": false,
+      "opening": 59,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 7,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "return",
+          "qty": 3,
+          "miss": false
+        }
+      ],
+      "expected_balance": 55,
+      "online_reported": 55,
+      "till_reported": 55,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_return-08",
+      "category": "matching_return",
+      "planted_discrepancy": false,
+      "opening": 21,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 4,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "return",
+          "qty": 5,
+          "miss": false
+        }
+      ],
+      "expected_balance": 22,
+      "online_reported": 22,
+      "till_reported": 22,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_return-09",
+      "category": "matching_return",
+      "planted_discrepancy": false,
+      "opening": 59,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 3,
+          "miss": false
+        },
+        {
+          "channel": "offline",
+          "type": "return",
+          "qty": 5,
+          "miss": false
+        }
+      ],
+      "expected_balance": 61,
+      "online_reported": 61,
+      "till_reported": 61,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "matching_return-10",
+      "category": "matching_return",
+      "planted_discrepancy": false,
+      "opening": 43,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        },
+        {
+          "channel": "online",
+          "type": "return",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 44,
+      "online_reported": 44,
+      "till_reported": 44,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_match-01",
+      "category": "missed_sale_recovered_match",
+      "planted_discrepancy": false,
+      "opening": 30,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 1,
+          "miss": true
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 28,
+      "online_reported": 28,
+      "till_reported": 28,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_match-02",
+      "category": "missed_sale_recovered_match",
+      "planted_discrepancy": false,
+      "opening": 40,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 6,
+          "miss": true
+        },
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 32,
+      "online_reported": 32,
+      "till_reported": 32,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_match-03",
+      "category": "missed_sale_recovered_match",
+      "planted_discrepancy": false,
+      "opening": 77,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 1,
+          "miss": true
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 6,
+          "miss": false
+        }
+      ],
+      "expected_balance": 70,
+      "online_reported": 70,
+      "till_reported": 70,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_match-04",
+      "category": "missed_sale_recovered_match",
+      "planted_discrepancy": false,
+      "opening": 54,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 3,
+          "miss": true
+        },
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 6,
+          "miss": false
+        }
+      ],
+      "expected_balance": 45,
+      "online_reported": 45,
+      "till_reported": 45,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_match-05",
+      "category": "missed_sale_recovered_match",
+      "planted_discrepancy": false,
+      "opening": 71,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 6,
+          "miss": true
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        }
+      ],
+      "expected_balance": 60,
+      "online_reported": 60,
+      "till_reported": 60,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_match-06",
+      "category": "missed_sale_recovered_match",
+      "planted_discrepancy": false,
+      "opening": 21,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 1,
+          "miss": true
+        },
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 1,
+          "miss": false
+        }
+      ],
+      "expected_balance": 19,
+      "online_reported": 19,
+      "till_reported": 19,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_match-07",
+      "category": "missed_sale_recovered_match",
+      "planted_discrepancy": false,
+      "opening": 41,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 1,
+          "miss": true
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 4,
+          "miss": false
+        }
+      ],
+      "expected_balance": 36,
+      "online_reported": 36,
+      "till_reported": 36,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_match-08",
+      "category": "missed_sale_recovered_match",
+      "planted_discrepancy": false,
+      "opening": 47,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 8,
+          "miss": true
+        },
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 37,
+      "online_reported": 37,
+      "till_reported": 37,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_match-09",
+      "category": "missed_sale_recovered_match",
+      "planted_discrepancy": false,
+      "opening": 45,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 4,
+          "miss": true
+        },
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        }
+      ],
+      "expected_balance": 36,
+      "online_reported": 36,
+      "till_reported": 36,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "missed_sale_recovered_match-10",
+      "category": "missed_sale_recovered_match",
+      "planted_discrepancy": false,
+      "opening": 80,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 5,
+          "miss": true
+        },
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 4,
+          "miss": false
+        }
+      ],
+      "expected_balance": 71,
+      "online_reported": 71,
+      "till_reported": 71,
+      "stale_channel": "",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "MATCH",
+      "till_status": "MATCH",
+      "online_variance": 0,
+      "till_variance": 0,
+      "ledger_rows": 2,
+      "expected_ledger_rows": 2,
+      "missed_webhooks": 1,
+      "recovered_webhooks": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "stale_feed-01",
+      "category": "stale_feed",
+      "planted_discrepancy": false,
+      "opening": 91,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 2,
+          "miss": false
+        }
+      ],
+      "expected_balance": 89,
+      "online_reported": 93,
+      "till_reported": 89,
+      "stale_channel": "offline",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "SYNC PENDING",
+      "till_status": "SYNC PENDING",
+      "online_variance": null,
+      "till_variance": null,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "stale_feed-02",
+      "category": "stale_feed",
+      "planted_discrepancy": false,
+      "opening": 33,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        }
+      ],
+      "expected_balance": 28,
+      "online_reported": 28,
+      "till_reported": 30,
+      "stale_channel": "online",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "SYNC PENDING",
+      "till_status": "SYNC PENDING",
+      "online_variance": null,
+      "till_variance": null,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "stale_feed-03",
+      "category": "stale_feed",
+      "planted_discrepancy": false,
+      "opening": 97,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 7,
+          "miss": false
+        }
+      ],
+      "expected_balance": 90,
+      "online_reported": 92,
+      "till_reported": 90,
+      "stale_channel": "offline",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "SYNC PENDING",
+      "till_status": "SYNC PENDING",
+      "online_variance": null,
+      "till_variance": null,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "stale_feed-04",
+      "category": "stale_feed",
+      "planted_discrepancy": false,
+      "opening": 33,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 3,
+          "miss": false
+        }
+      ],
+      "expected_balance": 30,
+      "online_reported": 30,
+      "till_reported": 34,
+      "stale_channel": "online",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "SYNC PENDING",
+      "till_status": "SYNC PENDING",
+      "online_variance": null,
+      "till_variance": null,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "stale_feed-05",
+      "category": "stale_feed",
+      "planted_discrepancy": false,
+      "opening": 64,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        }
+      ],
+      "expected_balance": 59,
+      "online_reported": 62,
+      "till_reported": 59,
+      "stale_channel": "offline",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "SYNC PENDING",
+      "till_status": "SYNC PENDING",
+      "online_variance": null,
+      "till_variance": null,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "stale_feed-06",
+      "category": "stale_feed",
+      "planted_discrepancy": false,
+      "opening": 68,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 7,
+          "miss": false
+        }
+      ],
+      "expected_balance": 61,
+      "online_reported": 61,
+      "till_reported": 64,
+      "stale_channel": "online",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "SYNC PENDING",
+      "till_status": "SYNC PENDING",
+      "online_variance": null,
+      "till_variance": null,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "stale_feed-07",
+      "category": "stale_feed",
+      "planted_discrepancy": false,
+      "opening": 51,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 7,
+          "miss": false
+        }
+      ],
+      "expected_balance": 44,
+      "online_reported": 46,
+      "till_reported": 44,
+      "stale_channel": "offline",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "SYNC PENDING",
+      "till_status": "SYNC PENDING",
+      "online_variance": null,
+      "till_variance": null,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "stale_feed-08",
+      "category": "stale_feed",
+      "planted_discrepancy": false,
+      "opening": 86,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 4,
+          "miss": false
+        }
+      ],
+      "expected_balance": 82,
+      "online_reported": 82,
+      "till_reported": 85,
+      "stale_channel": "online",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "SYNC PENDING",
+      "till_status": "SYNC PENDING",
+      "online_variance": null,
+      "till_variance": null,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "stale_feed-09",
+      "category": "stale_feed",
+      "planted_discrepancy": false,
+      "opening": 28,
+      "events": [
+        {
+          "channel": "online",
+          "type": "sale",
+          "qty": 5,
+          "miss": false
+        }
+      ],
+      "expected_balance": 23,
+      "online_reported": 25,
+      "till_reported": 23,
+      "stale_channel": "offline",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "SYNC PENDING",
+      "till_status": "SYNC PENDING",
+      "online_variance": null,
+      "till_variance": null,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "stale_feed-10",
+      "category": "stale_feed",
+      "planted_discrepancy": false,
+      "opening": 54,
+      "events": [
+        {
+          "channel": "offline",
+          "type": "sale",
+          "qty": 6,
+          "miss": false
+        }
+      ],
+      "expected_balance": 48,
+      "online_reported": 48,
+      "till_reported": 53,
+      "stale_channel": "online",
+      "expected_alert_channels": [],
+      "actual_alert_channels": [],
+      "online_status": "SYNC PENDING",
+      "till_status": "SYNC PENDING",
+      "online_variance": null,
+      "till_variance": null,
+      "ledger_rows": 1,
+      "expected_ledger_rows": 1,
+      "missed_webhooks": 0,
+      "recovered_webhooks": 0,
+      "pass": true,
+      "errors": []
+    }
+  ]
+}
