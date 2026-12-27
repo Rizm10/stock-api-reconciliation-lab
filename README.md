@@ -1,42 +1,83 @@
-# Stockline | stock API reconciliation lab
+# Stockline | Stock API Reconciliation Lab
 
-An interactive prototype for detecting discrepancies between an online shop and an in-store till. Inspired by an actual manually corrected retail stock discrepancy; all demo transactions are synthetic.
+Stockline is an interactive prototype that finds stock discrepancies between an online shop and an in-store till.
 
-## Architecture
+**Live demo:** [Stockline](https://stock-api-reconciliation-lab.netlify.app/)
 
-Two simulated source feeds → HTTP mock API (or local-only transport) → deduplicated SQLite movement ledger → SQL expected vs reported balances → freshness-gated discrepancy alerts.
+## Demo video
 
-- Source-scoped event IDs prevent replayed transactions from being counted twice.
-- Webhooks ingest new movements; an interval reconciliation recovers missed events.
-- Both feeds need a complete-through timestamp and stock snapshots at the same cutoff before variance is confirmed.
-- Alerts resolve automatically only when both feeds are current and match; repeated discrepancies reopen the same record with an audit trail.
-- No automatic edits to external stock.
+[VIDEO HERE]
 
-## Run the demo
+## Why I built it
 
-The Netlify deployment serves the interactive dashboard and the mock HTTP endpoint at `/api/mock-source`. In local static mode, uncheck **Use real HTTP mock endpoint**. For local files, run:
+In January 2025, while selling through TikTok Shop and in person, I noticed that my online stock count did not match the stock I actually had.
 
-```
+I resolved the issue manually at the time, but it made me wonder whether a system could detect these discrepancies automatically.
+
+## How it works
+
+Two simulated sales channels → HTTP mock API → SQLite movement ledger → stock reconciliation → discrepancy alerts.
+
+- **Transaction ingestion:** incoming webhooks record sales and sellable returns using source-specific transaction IDs. Replayed events are not counted twice.
+- **Periodic reconciliation:** a simulated five-minute check retrieves missed events and stock snapshots from both channels.
+- **SQL checks:** the ledger calculates expected stock and compares it against each channel's reported stock. Both sources must be complete through the same cutoff before a discrepancy is confirmed.
+- **Alert lifecycle:** confirmed mismatches open alerts. Stale feeds do not close them. Fresh, matching feeds resolve an alert automatically; later mismatches reopen the same record with an audit history.
+- **Control:** the prototype detects discrepancies without automatically overwriting external stock.
+
+The Netlify function at `/api/mock-source` returns mock HTTP webhook and snapshot responses. It is stateless and accepts synthetic source histories supplied by the simulator. The dashboard consumes these responses and executes the actual [SQL reconciliation query](check.sql) using browser-local SQLite (sql.js). An HTTP failure does not advance the source's completeness timestamp.
+
+## Results
+
+I designed the evaluation with AI assistance: 100 synthetic scenarios, covering 10 scenario types with 10 parameterised variations each.
+
+| Test | Result |
+|---|---:|
+| Confirmed discrepancies detected | 50/50 |
+| False alerts across matching scenarios | 0/40 |
+| Stale-feed cases correctly deferred | 10/10 |
+| Missed notifications recovered | 30/30 |
+
+The notification-recovery count overlaps with the scenario groups. All 100 scenarios passed their functional checks. These results demonstrate behaviour under the simulated conditions, not real-world detection accuracy.
+
+See the [full evaluation](EVALUATION.md), [scenario results](evaluation_results.csv) and [reproducible test script](evaluate.mjs).
+
+## How to run
+
+Open the [live demo](https://stock-api-reconciliation-lab.netlify.app/) and:
+
+1. Set starting stock to 10 units.
+2. Record an offline sale of 3 with **Simulate missed webhook** enabled.
+3. Advance five minutes and reconcile both channels. SQL calculates expected stock of 7, and the online channel's +3 discrepancy opens an alert.
+4. Set the mock online reported count to 7 and reconcile both sources. The alert resolves once both feeds are current and agree.
+
+To run locally:
+
+```bash
 node build.cjs
 python -m http.server 8000 --directory dist
 ```
 
-Set starting stock to 10, record an offline sale of 3 with the webhook missed, then advance five minutes. Expected stock becomes 7, the recovered sale appears in the ledger and the online +3 discrepancy opens an alert. Adjust online reported stock to 7 and reconcile both sources to resolve. Disconnect a feed to see the alert held while its snapshot is stale.
+Open http://localhost:8000. Disable **Use real HTTP mock endpoint** for local static testing.
 
-## API
+### Verify the implementation
 
-The Netlify function is a **stateless mock** source endpoint; it accepts synthetic source history supplied by the simulator. GET returns metadata; POST accepts a channel, availability and an operation (`webhook` or `snapshot`). Snapshot returns the source events, reported stock and a complete-through timestamp. The dashboard consumes the returned events and snapshots over HTTP, then performs actual browser-local SQL. An HTTP failure does not advance completeness; no fallback to fabricated success.
-
-The API is not a real marketplace integration or an independent authoritative store of inventory. The interval is a virtual clock, not a persistent scheduler. In production one would need authenticated channel adapters, durable storage and real source completeness/pagination guarantees, canonical cross-source IDs for mirrored transactions, monitoring, independent physical stock counts and a concurrency-safe reservation mechanism. No external stock records are written.
-
-## Verification
-
-```
+```bash
 python check_demo.py
 python ingestion_demo.py
 python alert_demo.py
 node sandbox-test.cjs
 node api-test.mjs
+node evaluate.mjs
 ```
 
-Original Python demos reproduce specific cases; the JS sandbox uses the same `check.sql` with bundled SQLite via sql.js 1.13.0 (license in sql-js-LICENSE.txt). No user data or credentials.
+The Python scripts demonstrate the reconciliation and alert logic. The Node.js tests exercise the browser SQLite engine and mock API handler locally; the evaluation produces the CSV and JSON result files.
+
+## Limitations
+
+- If a sale is never recorded by either source, the system cannot detect it. An independent physical stock check remains necessary.
+- All source data and timing are simulated. The mock API has no durable server-side inventory state, authentication or production channel integration.
+- The virtual five-minute interval is not a persistent automated scheduler. Real integrations would need reliable source completeness and pagination guarantees, canonical cross-channel event mapping, and durable storage.
+- Concurrent transactions and inventory reservations are not supported. Live operation would require concurrency-safe stock controls.
+- No external stock records are written.
+
+This is an AI-assisted prototype using simulated data, not a live TikTok Shop integration.
